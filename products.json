@@ -9,12 +9,28 @@
     "estimated_aud_base": "~AUD $263 base (AUD $300–$400 landed via proxy)",
     "au_grey_market_price": "AUD $335–$371 (eBay AU imports)",
     "demand_signal": "Dominant US sunrise alarm and smart sound machine featured widely in 2026 buying guides, strong AU eBay resale watchlists, and dedicated Australian US-proxy buying guides.",
-    "au_gap_rationale": "No official Australian retail distribution. Shoppers rely on US purchasing agents or grey-market imports. Uses dual-voltage USB/power logic requiring only a standard Type I plug adapter in Australia.",
+    "au_gap_rationale": "No official Australian retail distribution. Shoppers rely on US purchasing agents or grey-market imports. Uses dual-voltage power hardware requiring only a standard Type I plug adapter in Australia.",
     "source_url": "https://www.hatch.co/restore",
     "verification_url": "https://www.bigapplebuddy.com/blog/hatch-restore-3-review-the-definitive-guide-to-the-2025-best-sunrise-alarm-clock/buy-in-australia",
-    "affiliate_url_template": "https://www.amazon.com.au/s?k=Hatch+Restore+3&tag={AFFILIATE_TAG}",
-    "alt_affiliate_url_template": "https://www.hatch.co/restore?utm_source=au_gap_radar&ref={IMPACT_REF}",
+    "primary_cta_label": "Check eBay AU Listings",
+    "alt_cta_label": "View Official US Store",
+    "affiliate_network": "eBay Partner Network (Easy) / Hatch Direct (Moderate, ~7–8% est.)",
+    "affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=Hatch+Restore+3&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}",
+    "alt_affiliate_url_template": "https://www.hatch.co/restore?ref={IMPACT_REF}",
+    "secondary_au_url_template": "https://www.amazon.com.au/s?k=Hatch+Restore+3&tag={AFFILIATE_TAG}",
     "compliance_note": "Requires Type I plug adapter for AU sockets; verify RCM compliance if importing commercially.",
+    "pros": [
+      "Phone-free bedtime routine combining sunrise light, sound machine, and tactile buttons",
+      "Substantially lower base cost than many UK/EU sunrise alarms even after US proxy shipping",
+      "Stays well below the AUD $1,000 low-value GST/customs threshold for single personal orders"
+    ],
+    "cons": [
+      "No official Australian warranty or local bricks-and-mortar retail support",
+      "Ships with a US Type A plug (requires a cheap AU Type I adapter)",
+      "Optional Hatch+ subscription adds recurring cost for expanded audio libraries"
+    ],
+    "guide_slug": "sunrise-alarms-australia.html",
+    "guide_title": "Sunrise Alarms in Australia: Hatch Restore 3 vs Lumie Glow 150",
     "gap_score": 9.2,
     "date_added": "2026-12-19"
   },
@@ -31,9 +47,25 @@
     "au_gap_rationale": "Direct-to-consumer US hardware released in limited batches with zero local Australian retail presence or in-store demos. Above the AUD $1,000 low-value threshold, so factor GST/import duty into landed pricing.",
     "source_url": "https://daylightcomputer.com/product",
     "verification_url": "https://www.tomsguide.com/tablets/android-tablets/daylight-dc1-is-a-new-tablet-with-a-live-paper-display-that-might-be-better-than-e-ink-heres-how",
+    "primary_cta_label": "Check Direct US Availability",
+    "alt_cta_label": "Search eBay AU Secondary",
+    "affiliate_network": "Daylight Direct Referral (Selective — apply after publishing guide)",
     "affiliate_url_template": "https://daylightcomputer.com/product?ref={IMPACT_REF}",
-    "alt_affiliate_url_template": "https://www.amazon.com.au/s?k=Daylight+Computer+DC-1&tag={AFFILIATE_TAG}",
-    "compliance_note": "Exceeds AUD $1,000 customs threshold; check GST/duty at checkout. Uses USB-C charging.",
+    "alt_affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=Daylight+Computer+DC-1&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}",
+    "secondary_au_url_template": "https://www.amazon.com.au/s?k=Daylight+Computer+DC-1&tag={AFFILIATE_TAG}",
+    "compliance_note": "Exceeds AUD $1,000 customs threshold; expect 10% GST/import charges on arrival. Uses standard USB-C charging.",
+    "pros": [
+      "60fps monochrome Live Paper display eliminates typical E-Ink ghosting and scroll lag",
+      "Blue-light-free backlit amber lighting suited for evening reading and eye comfort",
+      "Includes passive Wacom stylus and Android-based SolOS (compatible with apps like Obsidian)"
+    ],
+    "cons": [
+      "High USD $729 entry price pushes landed AU cost past the AUD $1,000 GST threshold",
+      "Zero local Australian retail demos, stockists, or walk-in service centers",
+      "Monochrome display only — not suited for color PDFs or graphic-heavy workflows"
+    ],
+    "guide_slug": "e-paper-tablets-australia.html",
+    "guide_title": "E-Paper Tablets in Australia: Daylight DC-1 vs Fujitsu QUADERNO A4",
     "gap_score": 8.9,
     "date_added": "2026-12-19"
   },
@@ -50,9 +82,25 @@
     "au_gap_rationale": "European E-Ink digital-detox handset with no official Australian carrier or bricks-and-mortar distribution. Strong pull among Aussies seeking a modern minimalist phone after the 3G network shutdown.",
     "source_url": "https://store.mudita.com/",
     "verification_url": "https://www.reddit.com/r/dumbphones/comments/1ycefkt/mudita_kompakt_in_australia_2026/",
+    "primary_cta_label": "Check Mudita Direct Store",
+    "alt_cta_label": "Search eBay AU Listings",
+    "affiliate_network": "Awin Network — Mudita US ID 121232 (Moderate)",
     "affiliate_url_template": "https://store.mudita.com/?ref={IMPACT_REF}",
-    "alt_affiliate_url_template": "https://www.amazon.com.au/s?k=Mudita+Kompakt&tag={AFFILIATE_TAG}",
-    "compliance_note": "Verify exact AU 4G/VoLTE carrier band support (Telstra/Optus/Vodafone) and RCM marking before buying or importing.",
+    "alt_affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=Mudita+Kompakt&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}",
+    "secondary_au_url_template": "https://www.amazon.com.au/s?k=Mudita+Kompakt&tag={AFFILIATE_TAG}",
+    "compliance_note": "Verify exact AU 4G/VoLTE carrier band support (Telstra/Optus/Vodafone) and post-3G VoLTE emergency-call compliance before ordering.",
+    "pros": [
+      "Distraction-free E-Ink phone designed specifically for reduced screen time and long battery life",
+      "Strong early buyer satisfaction (144+ reviews, 90% rating on official store)",
+      "Below the AUD $1,000 low-value import threshold for single personal orders"
+    ],
+    "cons": [
+      "No official Australian telco retail presence or carrier-certified VoLTE guarantee",
+      "Limited app ecosystem by design compared with iOS/Android handsets",
+      "Warranty claims require international shipping back to Europe"
+    ],
+    "guide_slug": "importing-overseas-tech-australia.html",
+    "guide_title": "Importing Overseas Tech to Australia: Voltage, RCM, VoLTE & GST",
     "gap_score": 8.8,
     "date_added": "2026-12-19"
   },
@@ -69,9 +117,25 @@
     "au_gap_rationale": "No official Australian distributor or AU-plug SKU. Australian enthusiasts pay roughly 50%+ markups on grey-market eBay imports. 220V Korean editions align closely with AU voltage compared to 100V Japan units.",
     "source_url": "https://emastable.com/collections/balmuda",
     "verification_url": "https://www.ebay.com.au/shop/balmuda?_nkw=balmuda",
-    "affiliate_url_template": "https://www.amazon.com.au/s?k=BALMUDA+MoonKettle&tag={AFFILIATE_TAG}",
-    "alt_affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=BALMUDA+MoonKettle&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}",
-    "compliance_note": "Mains-powered heating appliance: commercial import requires Australian electrical safety (RCM/SAA) certification. Avoid 100V JP models without a step-down transformer.",
+    "primary_cta_label": "Check eBay AU Imports",
+    "alt_cta_label": "Browse via ZenMarket JP",
+    "affiliate_network": "eBay Partner Network (Easy) / ZenMarket JP Proxy (Moderate)",
+    "affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=BALMUDA+MoonKettle&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}",
+    "alt_affiliate_url_template": "https://zenmarket.jp/en/?affid={IMPACT_REF}",
+    "secondary_au_url_template": "https://www.amazon.com.au/s?k=BALMUDA+MoonKettle&tag={AFFILIATE_TAG}",
+    "compliance_note": "Mains-powered heating appliance: commercial import requires Australian electrical safety (RCM/SAA) certification. Avoid 100V JP models without a heavy-duty step-down transformer.",
+    "pros": [
+      "Iconic minimalist Japanese design with precision temperature control for pour-over coffee and tea",
+      "Strong proven Australian buyer willingness to pay grey-market prices on sister BALMUDA models",
+      "220V Korean editions align much more closely with Australian mains voltage than 100V Japan SKUs"
+    ],
+    "cons": [
+      "Steep grey-market markup (AUD $596–$631 vs ~USD $259 overseas)",
+      "High-wattage heating appliance — commercial resale in AU requires RCM/SAA compliance",
+      "No official local warranty or Australian plug SKU"
+    ],
+    "guide_slug": "importing-overseas-tech-australia.html",
+    "guide_title": "Importing Overseas Tech to Australia: Voltage, RCM, VoLTE & GST",
     "gap_score": 8.7,
     "date_added": "2026-12-19"
   },
@@ -88,9 +152,25 @@
     "au_gap_rationale": "Fujitsu's official FMV Store strictly limits delivery to Japan addresses (Article 6 of sales terms). Australian professionals and academics pay steep grey-market markups vs. Japan retail.",
     "source_url": "https://templacity.com/remarkable/fujitsu-quaderno/",
     "verification_url": "https://www.ebay.com.au/shop/fujitsu-quaderno?_nkw=fujitsu+quaderno",
-    "affiliate_url_template": "https://www.amazon.com.au/s?k=Fujitsu+Quaderno+A4+Gen+3C&tag={AFFILIATE_TAG}",
-    "alt_affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=Fujitsu+Quaderno+A4+Gen+3C&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}",
-    "compliance_note": "Japan-market UI/warranty caveats apply to parallel imports. Confirm English language setup support before purchase.",
+    "primary_cta_label": "Check eBay AU JP Imports",
+    "alt_cta_label": "Order via ZenMarket Proxy",
+    "affiliate_network": "eBay Partner Network (Easy) / ZenMarket JP Proxy (Moderate)",
+    "affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=Fujitsu+Quaderno+A4+Gen+3C&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}",
+    "alt_affiliate_url_template": "https://zenmarket.jp/en/?affid={IMPACT_REF}",
+    "secondary_au_url_template": "https://www.amazon.com.au/s?k=Fujitsu+Quaderno+A4+Gen+3C&tag={AFFILIATE_TAG}",
+    "compliance_note": "Japan-market UI/warranty terms apply to parallel imports. Confirm English language setup support and whether total landed cost crosses AUD $1,000.",
+    "pros": [
+      "Full 13.3-inch A4 canvas reads academic PDFs, sheet music, and contracts at 1:1 scale",
+      "Color E-Paper Gen.3C panel supports 8-color markup with featherlight portability",
+      "USB-C charging avoids mains-voltage plug conversion headaches"
+    ],
+    "cons": [
+      "Fujitsu Japan restricts official sales strictly to domestic Japanese addresses",
+      "No built-in front light and limited third-party app support compared with Android tablets",
+      "Higher reseller pricing on AU platforms (often AUD $889–$1,253)"
+    ],
+    "guide_slug": "e-paper-tablets-australia.html",
+    "guide_title": "E-Paper Tablets in Australia: Daylight DC-1 vs Fujitsu QUADERNO A4",
     "gap_score": 9.0,
     "date_added": "2026-12-19"
   },
@@ -107,9 +187,25 @@
     "au_gap_rationale": "No broad Australian bricks-and-mortar retail presence. Local buyers absorb significant cross-border shipping and reseller markups compared with UK domestic pricing.",
     "source_url": "https://www.lumie.com/products/bodyclock-glow-150",
     "verification_url": "https://www.lumie.com/collections/wake-up-lights",
-    "affiliate_url_template": "https://www.amazon.com.au/s?k=Lumie+Bodyclock+Glow+150&tag={AFFILIATE_TAG}",
+    "primary_cta_label": "Check eBay AU Listings",
+    "alt_cta_label": "View Lumie Official (Awin)",
+    "affiliate_network": "Awin Network — Lumie ID 120621 (3%, 30d cookie) / eBay AU (Easy)",
+    "affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=Lumie+Bodyclock+Glow+150&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}",
     "alt_affiliate_url_template": "https://www.lumie.com/products/bodyclock-glow-150?ref={IMPACT_REF}",
-    "compliance_note": "Confirm AU plug adapter / power supply compatibility and UK/AU electrical safety requirements.",
+    "secondary_au_url_template": "https://www.amazon.com.au/s?k=Lumie+Bodyclock+Glow+150&tag={AFFILIATE_TAG}",
+    "compliance_note": "UK 230V mains voltage matches Australia closely, but ships with a UK Type G plug (requires a certified AU Type I adapter/supply check).",
+    "pros": [
+      "UK/EU medical-device certified sunrise/sunset lighting pedigree (Lumie since 1991)",
+      "Simple hardware controls with zero mandatory app or subscription fees",
+      "UK 230V electrical system aligns closely with Australian mains voltage"
+    ],
+    "cons": [
+      "Ships with UK Type G plug requiring an AU adapter",
+      "Reseller prices in Australia carry substantial markups over GBP £119 UK retail",
+      "Direct Lumie refer-a-friend rewards are restricted to UK/FR/DE/US residents"
+    ],
+    "guide_slug": "sunrise-alarms-australia.html",
+    "guide_title": "Sunrise Alarms in Australia: Hatch Restore 3 vs Lumie Glow 150",
     "gap_score": 8.4,
     "date_added": "2026-12-19"
   }

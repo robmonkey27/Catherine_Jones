@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-  <meta name='impact-site-verification' value='7fb2a28a-2969-4bed-b49b-a4e542ec1343'>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AU Product-Gap Radar — Overseas Trends Not Yet Mainstream in Australia</title>
@@ -12,6 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://YOUR-USERNAME.github.io/au-product-gap-radar/" />
   <meta property="og:site_name" content="AU Product-Gap Radar" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "AU Product-Gap Radar", "url": "https://YOUR-USERNAME.github.io/au-product-gap-radar/", "description": "Independent radar tracking trending overseas consumer products with Australian market gaps."}</script>
   <style>:root {
   --bg: #f4f6f5;
   --surface: #ffffff;
@@ -24,6 +24,12 @@
   --warn-bg: #fdf5e6;
   --warn-border: #ead29f;
   --warn-ink: #6a4c12;
+  --good-bg: #edf7f3;
+  --good-border: #b7dfd0;
+  --good-ink: #0f4c3c;
+  --con-bg: #fbf1f0;
+  --con-border: #ebc8c3;
+  --con-ink: #722b23;
   --shadow: 0 2px 10px rgba(18, 33, 29, 0.05);
   --radius: 12px;
 }
@@ -33,7 +39,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
   background: var(--bg);
   color: var(--ink);
-  line-height: 1.55;
+  line-height: 1.58;
   -webkit-font-smoothing: antialiased;
   display: flex;
   flex-direction: column;
@@ -75,9 +81,7 @@ body {
   padding: 0.25rem 0;
   border-bottom: 2px solid transparent;
 }
-.nav-links a:hover {
-  color: #ffffff;
-}
+.nav-links a:hover { color: #ffffff; }
 .nav-links a.active {
   color: #ffffff;
   border-bottom-color: #8fd3c2;
@@ -88,19 +92,18 @@ header {
   padding: 2.35rem 1.25rem 2rem;
   border-bottom: 4px solid var(--accent);
 }
-.wrap {
-  max-width: 1160px;
-  margin: 0 auto;
-  width: 100%;
+.wrap { max-width: 1160px; margin: 0 auto; width: 100%; }
+.wrap-narrow { max-width: 860px; margin: 0 auto; width: 100%; }
+.breadcrumb {
+  font-size: 0.82rem;
+  color: #9bb5ad;
+  margin-bottom: 0.75rem;
 }
-.wrap-narrow {
-  max-width: 820px;
-  margin: 0 auto;
-  width: 100%;
-}
+.breadcrumb a { color: #cfe2dc; text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
 .eyebrow {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -116,7 +119,7 @@ h1 {
 .subtitle {
   margin: 0;
   color: #c9d6d2;
-  max-width: 68ch;
+  max-width: 70ch;
   font-size: 1rem;
 }
 .stats-bar {
@@ -129,13 +132,49 @@ h1 {
   font-size: 0.9rem;
   color: #d8e4e0;
 }
-.stats-bar strong {
-  color: #ffffff;
-  font-size: 1.05rem;
+.stats-bar strong { color: #ffffff; font-size: 1.05rem; }
+main { flex: 1 0 auto; padding: 1.85rem 1.25rem 3.5rem; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 2.2rem 0 1rem;
 }
-main {
-  flex: 1 0 auto;
-  padding: 1.85rem 1.25rem 3.5rem;
+.section-heading h2 { margin: 0; font-size: 1.35rem; }
+.section-heading p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.2rem;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.guide-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(18, 33, 29, 0.08);
+  border-color: var(--accent);
+}
+.guide-card h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+.guide-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.guide-card .read-more {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent);
 }
 .controls {
   display: grid;
@@ -148,8 +187,7 @@ main {
   box-shadow: var(--shadow);
   margin-bottom: 1.4rem;
 }
-.controls input,
-.controls select {
+.controls input, .controls select {
   width: 100%;
   padding: 0.65rem 0.75rem;
   border: 1px solid var(--border);
@@ -158,8 +196,7 @@ main {
   color: var(--ink);
   background: #fbfcfc;
 }
-.controls input:focus,
-.controls select:focus {
+.controls input:focus, .controls select:focus {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
@@ -220,16 +257,10 @@ main {
   border-radius: 8px;
   white-space: nowrap;
 }
-.card h2 {
-  margin: 0.2rem 0 0;
-  font-size: 1.2rem;
-  line-height: 1.25;
-}
-.origin-line {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
+.card h2 { margin: 0.2rem 0 0; font-size: 1.2rem; line-height: 1.25; }
+.card h2 a { color: var(--ink); text-decoration: none; }
+.card h2 a:hover { color: var(--accent); }
+.origin-line { margin: 0; font-size: 0.85rem; color: var(--muted); }
 .price-box {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -248,15 +279,8 @@ main {
   color: var(--muted);
   font-weight: 600;
 }
-.price-value {
-  font-weight: 700;
-  color: var(--ink);
-}
-.detail-block p {
-  margin: 0.25rem 0 0;
-  font-size: 0.9rem;
-  color: #263631;
-}
+.price-value { font-weight: 700; color: var(--ink); }
+.detail-block p { margin: 0.25rem 0 0; font-size: 0.9rem; color: #263631; }
 .detail-title {
   font-size: 0.74rem;
   font-weight: 700;
@@ -296,17 +320,13 @@ main {
   color: #ffffff;
   flex: 1 1 160px;
 }
-.btn-primary:hover {
-  background: var(--accent-hover);
-}
+.btn-primary:hover { background: var(--accent-hover); }
 .btn-secondary {
   background: #ffffff;
   color: var(--ink);
   border-color: var(--border);
 }
-.btn-secondary:hover {
-  background: #f2f5f4;
-}
+.btn-secondary:hover { background: #f2f5f4; }
 .doc-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -315,19 +335,13 @@ main {
   box-shadow: var(--shadow);
 }
 .doc-card h2 {
-  margin: 1.5rem 0 0.5rem;
-  font-size: 1.2rem;
+  margin: 1.55rem 0 0.5rem;
+  font-size: 1.22rem;
   color: var(--ink);
 }
 .doc-card h2:first-child { margin-top: 0; }
-.doc-card p, .doc-card li {
-  color: #263631;
-  font-size: 0.96rem;
-}
-.doc-card ul {
-  padding-left: 1.25rem;
-  margin: 0.4rem 0 0.9rem;
-}
+.doc-card p, .doc-card li { color: #263631; font-size: 0.96rem; }
+.doc-card ul { padding-left: 1.25rem; margin: 0.4rem 0 0.9rem; }
 .doc-card li { margin-bottom: 0.35rem; }
 .doc-card a { color: var(--accent); }
 .callout {
@@ -336,9 +350,53 @@ main {
   padding: 0.9rem 1.1rem;
   border-radius: 0 8px 8px 0;
   margin: 1rem 0;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   color: var(--ink);
 }
+.pros-cons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.pc-box {
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+}
+.pc-box.pros { background: var(--good-bg); border-color: var(--good-border); color: var(--good-ink); }
+.pc-box.cons { background: var(--con-bg); border-color: var(--con-border); color: var(--con-ink); }
+.pc-box h3 { margin: 0 0 0.5rem; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.pc-box ul { margin: 0; padding-left: 1.15rem; }
+.pc-box li { font-size: 0.9rem; color: inherit; margin-bottom: 0.35rem; }
+.table-wrap { overflow-x: auto; margin: 1.1rem 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: #eff4f2;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.cta-panel {
+  background: #f4f8f6;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.15rem;
+  margin: 1.35rem 0;
+}
+.cta-panel p { margin: 0 0 0.75rem; font-size: 0.86rem; color: var(--muted); }
 .empty-state {
   grid-column: 1 / -1;
   text-align: center;
@@ -365,29 +423,14 @@ footer {
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--border);
 }
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.15rem;
-}
-.footer-links a {
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 500;
-}
-.footer-links a:hover {
-  text-decoration: underline;
-  color: var(--accent);
-}
-footer p {
-  margin: 0.35rem 0;
-  max-width: 86ch;
-}
-footer a {
-  color: var(--accent);
-}
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.15rem; }
+.footer-links a { color: var(--ink); text-decoration: none; font-weight: 500; }
+.footer-links a:hover { text-decoration: underline; color: var(--accent); }
+footer p { margin: 0.35rem 0; max-width: 86ch; }
+footer a { color: var(--accent); }
 @media (max-width: 860px) {
   .controls { grid-template-columns: 1fr 1fr; }
+  .pros-cons { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   .controls { grid-template-columns: 1fr; }
@@ -400,9 +443,7 @@ footer a {
   <nav class="site-nav" aria-label="Primary navigation">
     <div class="nav-inner">
       <a class="brand" href="index.html"><span>●</span> AU Product-Gap Radar</a>
-      <div class="nav-links">
-        <a href="index.html" class="active">Radar</a><a href="about.html">About</a><a href="disclosure.html">Disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a>
-      </div>
+      <div class="nav-links"><a href="index.html" class="active">Radar</a><a href="guides/importing-overseas-tech-australia.html">Guides</a><a href="about.html">About</a><a href="disclosure.html">Disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></div>
     </div>
   </nav>
   
@@ -412,8 +453,8 @@ footer a {
       <h1>AU Product-Gap Radar</h1>
       <p class="subtitle">Tracking high-momentum consumer products in the US, Japan, UK, and Europe that remain underserved or grey-market only in Australia.</p>
       <div class="stats-bar">
-        <div><strong>6</strong> Tracked Gaps</div>
-        <div><strong>6</strong> Categories</div>
+        <div><strong>6</strong> Deep-Dive Reviews</div>
+        <div><strong>3</strong> Buying Guides</div>
         <div><strong>8.8</strong>/10 Avg. Gap Score</div>
         <div>Updated <strong>2026-12-19</strong></div>
       </div>
@@ -422,6 +463,38 @@ footer a {
   <main>
     
     <div class="wrap">
+      <div class="section-heading" style="margin-top:0;">
+        <h2>Featured Buying Guides</h2>
+        <p>Original comparisons &amp; Australian import checklists</p>
+      </div>
+      <section class="guides-grid" aria-label="Featured buying guides">
+        
+        <a class="guide-card" href="guides/sunrise-alarms-australia.html">
+          <span class="badge">Comparison Guide</span>
+          <h3>Sunrise Alarms in Australia: Hatch Restore 3 vs Lumie Glow 150</h3>
+          <p>US sleep-tech icon vs UK medical-device classic — landed prices, plug types, subscriptions, and which suits AU bedrooms.</p>
+          <span class="read-more">Read guide →</span>
+        </a>
+
+        <a class="guide-card" href="guides/e-paper-tablets-australia.html">
+          <span class="badge">Comparison Guide</span>
+          <h3>E-Paper Tablets in Australia: Daylight DC-1 vs Fujitsu QUADERNO A4</h3>
+          <p>Comparing 60fps amber Live Paper against full-A4 color E-Paper — Japan proxy reality vs US batch shipping.</p>
+          <span class="read-more">Read guide →</span>
+        </a>
+
+        <a class="guide-card" href="guides/importing-overseas-tech-australia.html">
+          <span class="badge">Buyer Handbook</span>
+          <h3>Importing Overseas Tech to Australia: Voltage, RCM, VoLTE &amp; GST</h3>
+          <p>Practical checklist covering 100V/120V/230V mains safety, Type I plugs, post-3G VoLTE bands, and the AUD $1,000 threshold.</p>
+          <span class="read-more">Read guide →</span>
+        </a>
+      </section>
+
+      <div class="section-heading">
+        <h2>Tracked Product Gaps</h2>
+        <p>Click any product title for full review, pros/cons, and compliance notes</p>
+      </div>
       <section class="controls" aria-label="Filter products">
         <input id="searchInput" type="search" placeholder="Search product, demand signal, or region…" />
         <select id="categoryFilter" aria-label="Filter by category">
@@ -450,7 +523,7 @@ footer a {
 
       <div class="result-meta">
         <span id="resultCount">Showing 6 of 6 products</span>
-        <span>Prices are indicative at research date · <a href="disclosure.html">How we earn commissions</a></span>
+        <span>Prices indicative at research date · <a href="disclosure.html">How we earn commissions</a></span>
       </div>
 
       <section id="productGrid" class="grid" aria-live="polite"></section>
@@ -461,17 +534,15 @@ footer a {
     <div class="wrap">
       <div class="footer-top">
         <strong>AU Product-Gap Radar · South Australia</strong>
-        <div class="footer-links" aria-label="Footer navigation">
-          <a href="index.html">Radar</a> <a href="about.html">About</a> <a href="disclosure.html">Disclosure</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a>
-        </div>
+        <div class="footer-links" aria-label="Footer navigation"><a href="index.html">Radar</a> <a href="guides/importing-overseas-tech-australia.html">Guides</a> <a href="about.html">About</a> <a href="disclosure.html">Disclosure</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></div>
       </div>
-      <p><strong>Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Some outbound links may also participate in eBay Partner Network, Impact, or direct brand affiliate programs at no additional cost to you. See our full <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+      <p><strong>Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Some outbound links may participate in eBay Partner Network, Awin, Impact, ZenMarket, or direct brand affiliate programs at no additional cost to you. See our full <a href="disclosure.html">Affiliate Disclosure</a>.</p>
       <p><strong>Import &amp; Compliance Note:</strong> Product availability, FX estimates, and electrical/carrier notes are informational only. Confirm AU plug type, voltage, RCM compliance, carrier bands, and applicable GST/customs thresholds before ordering. Last updated 2026-12-19.</p>
     </div>
   </footer>
   
   <script>
-    const PRODUCTS = [{"id": "hatch-restore-3", "name": "Hatch Restore 3", "category": "Sleep Tech & Smart Home", "origin_region": "United States", "overseas_source": "Hatch.co / Amazon US", "overseas_price": "USD $169.99", "estimated_aud_base": "~AUD $263 base (AUD $300–$400 landed via proxy)", "au_grey_market_price": "AUD $335–$371 (eBay AU imports)", "demand_signal": "Dominant US sunrise alarm and smart sound machine featured widely in 2026 buying guides, strong AU eBay resale watchlists, and dedicated Australian US-proxy buying guides.", "au_gap_rationale": "No official Australian retail distribution. Shoppers rely on US purchasing agents or grey-market imports. Uses dual-voltage USB/power logic requiring only a standard Type I plug adapter in Australia.", "source_url": "https://www.hatch.co/restore", "verification_url": "https://www.bigapplebuddy.com/blog/hatch-restore-3-review-the-definitive-guide-to-the-2025-best-sunrise-alarm-clock/buy-in-australia", "affiliate_url_template": "https://www.amazon.com.au/s?k=Hatch+Restore+3&tag={AFFILIATE_TAG}", "alt_affiliate_url_template": "https://www.hatch.co/restore?utm_source=au_gap_radar&ref={IMPACT_REF}", "compliance_note": "Requires Type I plug adapter for AU sockets; verify RCM compliance if importing commercially.", "gap_score": 9.2, "date_added": "2026-12-19", "resolved_affiliate_url": "https://www.amazon.com.au/s?k=Hatch+Restore+3&tag=YOUR_AU_TAG-22", "resolved_alt_url": "https://www.hatch.co/restore?utm_source=au_gap_radar&ref=YOUR_IMPACT_REF"}, {"id": "daylight-computer-dc-1", "name": "Daylight Computer DC-1", "category": "Focus & Computing", "origin_region": "United States", "overseas_source": "Daylight Computer Direct (US)", "overseas_price": "USD $729", "estimated_aud_base": "~AUD $1,130 before shipping/GST", "au_grey_market_price": "Direct US order only (batch waitlists)", "demand_signal": "Heavy coverage from The Verge, TechRadar, and Tom's Guide for its 60fps blue-light-free Live Paper 10.5-inch display and Wacom stylus; strong traction among Obsidian and deep-work users.", "au_gap_rationale": "Direct-to-consumer US hardware released in limited batches with zero local Australian retail presence or in-store demos. Above the AUD $1,000 low-value threshold, so factor GST/import duty into landed pricing.", "source_url": "https://daylightcomputer.com/product", "verification_url": "https://www.tomsguide.com/tablets/android-tablets/daylight-dc1-is-a-new-tablet-with-a-live-paper-display-that-might-be-better-than-e-ink-heres-how", "affiliate_url_template": "https://daylightcomputer.com/product?ref={IMPACT_REF}", "alt_affiliate_url_template": "https://www.amazon.com.au/s?k=Daylight+Computer+DC-1&tag={AFFILIATE_TAG}", "compliance_note": "Exceeds AUD $1,000 customs threshold; check GST/duty at checkout. Uses USB-C charging.", "gap_score": 8.9, "date_added": "2026-12-19", "resolved_affiliate_url": "https://daylightcomputer.com/product?ref=YOUR_IMPACT_REF", "resolved_alt_url": "https://www.amazon.com.au/s?k=Daylight+Computer+DC-1&tag=YOUR_AU_TAG-22"}, {"id": "mudita-kompakt", "name": "Mudita Kompakt", "category": "Minimalist Mobile", "origin_region": "Europe (Poland)", "overseas_source": "Mudita Store (EU Direct)", "overseas_price": "USD $399 (bundles from ~$322)", "estimated_aud_base": "~AUD $500–$620 before shipping", "au_grey_market_price": "No mainstream AU retail or carrier stock", "demand_signal": "144+ verified store reviews (90% rating) and active December 2026 Australian r/dumbphones community threads tracking local release and band compatibility.", "au_gap_rationale": "European E-Ink digital-detox handset with no official Australian carrier or bricks-and-mortar distribution. Strong pull among Aussies seeking a modern minimalist phone after the 3G network shutdown.", "source_url": "https://store.mudita.com/", "verification_url": "https://www.reddit.com/r/dumbphones/comments/1ycefkt/mudita_kompakt_in_australia_2026/", "affiliate_url_template": "https://store.mudita.com/?ref={IMPACT_REF}", "alt_affiliate_url_template": "https://www.amazon.com.au/s?k=Mudita+Kompakt&tag={AFFILIATE_TAG}", "compliance_note": "Verify exact AU 4G/VoLTE carrier band support (Telstra/Optus/Vodafone) and RCM marking before buying or importing.", "gap_score": 8.8, "date_added": "2026-12-19", "resolved_affiliate_url": "https://store.mudita.com/?ref=YOUR_IMPACT_REF", "resolved_alt_url": "https://www.amazon.com.au/s?k=Mudita+Kompakt&tag=YOUR_AU_TAG-22"}, {"id": "balmuda-moonkettle-kpt02", "name": "BALMUDA MoonKettle (KPT02)", "category": "Kitchen & Design Appliances", "origin_region": "Japan / South Korea", "overseas_source": "Specialty Design Retailers (US/JP/KR)", "overseas_price": "USD $259", "estimated_aud_base": "~AUD $400 base", "au_grey_market_price": "AUD $596–$631 + shipping (eBay AU)", "demand_signal": "BALMUDA commands cult design-appliance status; Korean 220V sister units (Toaster Pro) already log 54+ sales on single eBay AU listings from eager Australian buyers.", "au_gap_rationale": "No official Australian distributor or AU-plug SKU. Australian enthusiasts pay roughly 50%+ markups on grey-market eBay imports. 220V Korean editions align closely with AU voltage compared to 100V Japan units.", "source_url": "https://emastable.com/collections/balmuda", "verification_url": "https://www.ebay.com.au/shop/balmuda?_nkw=balmuda", "affiliate_url_template": "https://www.amazon.com.au/s?k=BALMUDA+MoonKettle&tag={AFFILIATE_TAG}", "alt_affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=BALMUDA+MoonKettle&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}", "compliance_note": "Mains-powered heating appliance: commercial import requires Australian electrical safety (RCM/SAA) certification. Avoid 100V JP models without a step-down transformer.", "gap_score": 8.7, "date_added": "2026-12-19", "resolved_affiliate_url": "https://www.amazon.com.au/s?k=BALMUDA+MoonKettle&tag=YOUR_AU_TAG-22", "resolved_alt_url": "https://www.ebay.com.au/sch/i.html?_nkw=BALMUDA+MoonKettle&mkcid=1&mkrid=705-53470-19255-0&campid=YOUR_EBAY_CAMPID"}, {"id": "fujitsu-quaderno-a4-gen3c", "name": "Fujitsu QUADERNO A4 (Gen.3C)", "category": "Digital Stationery & E-Paper", "origin_region": "Japan", "overseas_source": "Fujitsu FMV Store (Japan Domestic)", "overseas_price": "¥79,750 incl. tax (~USD $599 via US importer)", "estimated_aud_base": "~AUD $800–$850 Japan domestic", "au_grey_market_price": "AUD $889–$1,253 (eBay AU / Ubuy)", "demand_signal": "Ultra-light 13.3-inch full-A4 color e-paper tablet with 8-color handwriting and Wacom digitizer; active international proxy-buying demand on Reddit, Rakuten/ZenMarket, and Wafuu Japan.", "au_gap_rationale": "Fujitsu's official FMV Store strictly limits delivery to Japan addresses (Article 6 of sales terms). Australian professionals and academics pay steep grey-market markups vs. Japan retail.", "source_url": "https://templacity.com/remarkable/fujitsu-quaderno/", "verification_url": "https://www.ebay.com.au/shop/fujitsu-quaderno?_nkw=fujitsu+quaderno", "affiliate_url_template": "https://www.amazon.com.au/s?k=Fujitsu+Quaderno+A4+Gen+3C&tag={AFFILIATE_TAG}", "alt_affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=Fujitsu+Quaderno+A4+Gen+3C&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}", "compliance_note": "Japan-market UI/warranty caveats apply to parallel imports. Confirm English language setup support before purchase.", "gap_score": 9.0, "date_added": "2026-12-19", "resolved_affiliate_url": "https://www.amazon.com.au/s?k=Fujitsu+Quaderno+A4+Gen+3C&tag=YOUR_AU_TAG-22", "resolved_alt_url": "https://www.ebay.com.au/sch/i.html?_nkw=Fujitsu+Quaderno+A4+Gen+3C&mkcid=1&mkrid=705-53470-19255-0&campid=YOUR_EBAY_CAMPID"}, {"id": "lumie-bodyclock-glow-150", "name": "Lumie Bodyclock Glow 150", "category": "Wellness & Circadian Lighting", "origin_region": "United Kingdom", "overseas_source": "Lumie UK Direct", "overseas_price": "GBP £119.00", "estimated_aud_base": "~AUD $235 base", "au_grey_market_price": "AUD $350–$700 (range via UK resellers)", "demand_signal": "Certified to UK MDR 2002 / EU MDR 2017/745; 4.2/5 across 79 reviews on Glow 150 and 4.6/5 across 77 reviews on flagship Luxe 750DAB—benchmark UK sunrise lamp.", "au_gap_rationale": "No broad Australian bricks-and-mortar retail presence. Local buyers absorb significant cross-border shipping and reseller markups compared with UK domestic pricing.", "source_url": "https://www.lumie.com/products/bodyclock-glow-150", "verification_url": "https://www.lumie.com/collections/wake-up-lights", "affiliate_url_template": "https://www.amazon.com.au/s?k=Lumie+Bodyclock+Glow+150&tag={AFFILIATE_TAG}", "alt_affiliate_url_template": "https://www.lumie.com/products/bodyclock-glow-150?ref={IMPACT_REF}", "compliance_note": "Confirm AU plug adapter / power supply compatibility and UK/AU electrical safety requirements.", "gap_score": 8.4, "date_added": "2026-12-19", "resolved_affiliate_url": "https://www.amazon.com.au/s?k=Lumie+Bodyclock+Glow+150&tag=YOUR_AU_TAG-22", "resolved_alt_url": "https://www.lumie.com/products/bodyclock-glow-150?ref=YOUR_IMPACT_REF"}];
+    const PRODUCTS = [{"id": "hatch-restore-3", "name": "Hatch Restore 3", "category": "Sleep Tech & Smart Home", "origin_region": "United States", "overseas_source": "Hatch.co / Amazon US", "overseas_price": "USD $169.99", "estimated_aud_base": "~AUD $263 base (AUD $300–$400 landed via proxy)", "au_grey_market_price": "AUD $335–$371 (eBay AU imports)", "demand_signal": "Dominant US sunrise alarm and smart sound machine featured widely in 2026 buying guides, strong AU eBay resale watchlists, and dedicated Australian US-proxy buying guides.", "au_gap_rationale": "No official Australian retail distribution. Shoppers rely on US purchasing agents or grey-market imports. Uses dual-voltage power hardware requiring only a standard Type I plug adapter in Australia.", "source_url": "https://www.hatch.co/restore", "verification_url": "https://www.bigapplebuddy.com/blog/hatch-restore-3-review-the-definitive-guide-to-the-2025-best-sunrise-alarm-clock/buy-in-australia", "primary_cta_label": "Check eBay AU Listings", "alt_cta_label": "View Official US Store", "affiliate_network": "eBay Partner Network (Easy) / Hatch Direct (Moderate, ~7–8% est.)", "affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=Hatch+Restore+3&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}", "alt_affiliate_url_template": "https://www.hatch.co/restore?ref={IMPACT_REF}", "secondary_au_url_template": "https://www.amazon.com.au/s?k=Hatch+Restore+3&tag={AFFILIATE_TAG}", "compliance_note": "Requires Type I plug adapter for AU sockets; verify RCM compliance if importing commercially.", "pros": ["Phone-free bedtime routine combining sunrise light, sound machine, and tactile buttons", "Substantially lower base cost than many UK/EU sunrise alarms even after US proxy shipping", "Stays well below the AUD $1,000 low-value GST/customs threshold for single personal orders"], "cons": ["No official Australian warranty or local bricks-and-mortar retail support", "Ships with a US Type A plug (requires a cheap AU Type I adapter)", "Optional Hatch+ subscription adds recurring cost for expanded audio libraries"], "guide_slug": "sunrise-alarms-australia.html", "guide_title": "Sunrise Alarms in Australia: Hatch Restore 3 vs Lumie Glow 150", "gap_score": 9.2, "date_added": "2026-12-19", "slug": "hatch-restore-3", "resolved_affiliate_url": "https://www.ebay.com.au/sch/i.html?_nkw=Hatch+Restore+3&mkcid=1&mkrid=705-53470-19255-0&campid=YOUR_EBAY_CAMPID"}, {"id": "daylight-computer-dc-1", "name": "Daylight Computer DC-1", "category": "Focus & Computing", "origin_region": "United States", "overseas_source": "Daylight Computer Direct (US)", "overseas_price": "USD $729", "estimated_aud_base": "~AUD $1,130 before shipping/GST", "au_grey_market_price": "Direct US order only (batch waitlists)", "demand_signal": "Heavy coverage from The Verge, TechRadar, and Tom's Guide for its 60fps blue-light-free Live Paper 10.5-inch display and Wacom stylus; strong traction among Obsidian and deep-work users.", "au_gap_rationale": "Direct-to-consumer US hardware released in limited batches with zero local Australian retail presence or in-store demos. Above the AUD $1,000 low-value threshold, so factor GST/import duty into landed pricing.", "source_url": "https://daylightcomputer.com/product", "verification_url": "https://www.tomsguide.com/tablets/android-tablets/daylight-dc1-is-a-new-tablet-with-a-live-paper-display-that-might-be-better-than-e-ink-heres-how", "primary_cta_label": "Check Direct US Availability", "alt_cta_label": "Search eBay AU Secondary", "affiliate_network": "Daylight Direct Referral (Selective — apply after publishing guide)", "affiliate_url_template": "https://daylightcomputer.com/product?ref={IMPACT_REF}", "alt_affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=Daylight+Computer+DC-1&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}", "secondary_au_url_template": "https://www.amazon.com.au/s?k=Daylight+Computer+DC-1&tag={AFFILIATE_TAG}", "compliance_note": "Exceeds AUD $1,000 customs threshold; expect 10% GST/import charges on arrival. Uses standard USB-C charging.", "pros": ["60fps monochrome Live Paper display eliminates typical E-Ink ghosting and scroll lag", "Blue-light-free backlit amber lighting suited for evening reading and eye comfort", "Includes passive Wacom stylus and Android-based SolOS (compatible with apps like Obsidian)"], "cons": ["High USD $729 entry price pushes landed AU cost past the AUD $1,000 GST threshold", "Zero local Australian retail demos, stockists, or walk-in service centers", "Monochrome display only — not suited for color PDFs or graphic-heavy workflows"], "guide_slug": "e-paper-tablets-australia.html", "guide_title": "E-Paper Tablets in Australia: Daylight DC-1 vs Fujitsu QUADERNO A4", "gap_score": 8.9, "date_added": "2026-12-19", "slug": "daylight-computer-dc-1", "resolved_affiliate_url": "https://daylightcomputer.com/product?ref=YOUR_IMPACT_REF"}, {"id": "mudita-kompakt", "name": "Mudita Kompakt", "category": "Minimalist Mobile", "origin_region": "Europe (Poland)", "overseas_source": "Mudita Store (EU Direct)", "overseas_price": "USD $399 (bundles from ~$322)", "estimated_aud_base": "~AUD $500–$620 before shipping", "au_grey_market_price": "No mainstream AU retail or carrier stock", "demand_signal": "144+ verified store reviews (90% rating) and active December 2026 Australian r/dumbphones community threads tracking local release and band compatibility.", "au_gap_rationale": "European E-Ink digital-detox handset with no official Australian carrier or bricks-and-mortar distribution. Strong pull among Aussies seeking a modern minimalist phone after the 3G network shutdown.", "source_url": "https://store.mudita.com/", "verification_url": "https://www.reddit.com/r/dumbphones/comments/1ycefkt/mudita_kompakt_in_australia_2026/", "primary_cta_label": "Check Mudita Direct Store", "alt_cta_label": "Search eBay AU Listings", "affiliate_network": "Awin Network — Mudita US ID 121232 (Moderate)", "affiliate_url_template": "https://store.mudita.com/?ref={IMPACT_REF}", "alt_affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=Mudita+Kompakt&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}", "secondary_au_url_template": "https://www.amazon.com.au/s?k=Mudita+Kompakt&tag={AFFILIATE_TAG}", "compliance_note": "Verify exact AU 4G/VoLTE carrier band support (Telstra/Optus/Vodafone) and post-3G VoLTE emergency-call compliance before ordering.", "pros": ["Distraction-free E-Ink phone designed specifically for reduced screen time and long battery life", "Strong early buyer satisfaction (144+ reviews, 90% rating on official store)", "Below the AUD $1,000 low-value import threshold for single personal orders"], "cons": ["No official Australian telco retail presence or carrier-certified VoLTE guarantee", "Limited app ecosystem by design compared with iOS/Android handsets", "Warranty claims require international shipping back to Europe"], "guide_slug": "importing-overseas-tech-australia.html", "guide_title": "Importing Overseas Tech to Australia: Voltage, RCM, VoLTE & GST", "gap_score": 8.8, "date_added": "2026-12-19", "slug": "mudita-kompakt", "resolved_affiliate_url": "https://store.mudita.com/?ref=YOUR_IMPACT_REF"}, {"id": "balmuda-moonkettle-kpt02", "name": "BALMUDA MoonKettle (KPT02)", "category": "Kitchen & Design Appliances", "origin_region": "Japan / South Korea", "overseas_source": "Specialty Design Retailers (US/JP/KR)", "overseas_price": "USD $259", "estimated_aud_base": "~AUD $400 base", "au_grey_market_price": "AUD $596–$631 + shipping (eBay AU)", "demand_signal": "BALMUDA commands cult design-appliance status; Korean 220V sister units (Toaster Pro) already log 54+ sales on single eBay AU listings from eager Australian buyers.", "au_gap_rationale": "No official Australian distributor or AU-plug SKU. Australian enthusiasts pay roughly 50%+ markups on grey-market eBay imports. 220V Korean editions align closely with AU voltage compared to 100V Japan units.", "source_url": "https://emastable.com/collections/balmuda", "verification_url": "https://www.ebay.com.au/shop/balmuda?_nkw=balmuda", "primary_cta_label": "Check eBay AU Imports", "alt_cta_label": "Browse via ZenMarket JP", "affiliate_network": "eBay Partner Network (Easy) / ZenMarket JP Proxy (Moderate)", "affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=BALMUDA+MoonKettle&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}", "alt_affiliate_url_template": "https://zenmarket.jp/en/?affid={IMPACT_REF}", "secondary_au_url_template": "https://www.amazon.com.au/s?k=BALMUDA+MoonKettle&tag={AFFILIATE_TAG}", "compliance_note": "Mains-powered heating appliance: commercial import requires Australian electrical safety (RCM/SAA) certification. Avoid 100V JP models without a heavy-duty step-down transformer.", "pros": ["Iconic minimalist Japanese design with precision temperature control for pour-over coffee and tea", "Strong proven Australian buyer willingness to pay grey-market prices on sister BALMUDA models", "220V Korean editions align much more closely with Australian mains voltage than 100V Japan SKUs"], "cons": ["Steep grey-market markup (AUD $596–$631 vs ~USD $259 overseas)", "High-wattage heating appliance — commercial resale in AU requires RCM/SAA compliance", "No official local warranty or Australian plug SKU"], "guide_slug": "importing-overseas-tech-australia.html", "guide_title": "Importing Overseas Tech to Australia: Voltage, RCM, VoLTE & GST", "gap_score": 8.7, "date_added": "2026-12-19", "slug": "balmuda-moonkettle-kpt02", "resolved_affiliate_url": "https://www.ebay.com.au/sch/i.html?_nkw=BALMUDA+MoonKettle&mkcid=1&mkrid=705-53470-19255-0&campid=YOUR_EBAY_CAMPID"}, {"id": "fujitsu-quaderno-a4-gen3c", "name": "Fujitsu QUADERNO A4 (Gen.3C)", "category": "Digital Stationery & E-Paper", "origin_region": "Japan", "overseas_source": "Fujitsu FMV Store (Japan Domestic)", "overseas_price": "¥79,750 incl. tax (~USD $599 via US importer)", "estimated_aud_base": "~AUD $800–$850 Japan domestic", "au_grey_market_price": "AUD $889–$1,253 (eBay AU / Ubuy)", "demand_signal": "Ultra-light 13.3-inch full-A4 color e-paper tablet with 8-color handwriting and Wacom digitizer; active international proxy-buying demand on Reddit, Rakuten/ZenMarket, and Wafuu Japan.", "au_gap_rationale": "Fujitsu's official FMV Store strictly limits delivery to Japan addresses (Article 6 of sales terms). Australian professionals and academics pay steep grey-market markups vs. Japan retail.", "source_url": "https://templacity.com/remarkable/fujitsu-quaderno/", "verification_url": "https://www.ebay.com.au/shop/fujitsu-quaderno?_nkw=fujitsu+quaderno", "primary_cta_label": "Check eBay AU JP Imports", "alt_cta_label": "Order via ZenMarket Proxy", "affiliate_network": "eBay Partner Network (Easy) / ZenMarket JP Proxy (Moderate)", "affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=Fujitsu+Quaderno+A4+Gen+3C&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}", "alt_affiliate_url_template": "https://zenmarket.jp/en/?affid={IMPACT_REF}", "secondary_au_url_template": "https://www.amazon.com.au/s?k=Fujitsu+Quaderno+A4+Gen+3C&tag={AFFILIATE_TAG}", "compliance_note": "Japan-market UI/warranty terms apply to parallel imports. Confirm English language setup support and whether total landed cost crosses AUD $1,000.", "pros": ["Full 13.3-inch A4 canvas reads academic PDFs, sheet music, and contracts at 1:1 scale", "Color E-Paper Gen.3C panel supports 8-color markup with featherlight portability", "USB-C charging avoids mains-voltage plug conversion headaches"], "cons": ["Fujitsu Japan restricts official sales strictly to domestic Japanese addresses", "No built-in front light and limited third-party app support compared with Android tablets", "Higher reseller pricing on AU platforms (often AUD $889–$1,253)"], "guide_slug": "e-paper-tablets-australia.html", "guide_title": "E-Paper Tablets in Australia: Daylight DC-1 vs Fujitsu QUADERNO A4", "gap_score": 9.0, "date_added": "2026-12-19", "slug": "fujitsu-quaderno-a4-gen3c", "resolved_affiliate_url": "https://www.ebay.com.au/sch/i.html?_nkw=Fujitsu+Quaderno+A4+Gen+3C&mkcid=1&mkrid=705-53470-19255-0&campid=YOUR_EBAY_CAMPID"}, {"id": "lumie-bodyclock-glow-150", "name": "Lumie Bodyclock Glow 150", "category": "Wellness & Circadian Lighting", "origin_region": "United Kingdom", "overseas_source": "Lumie UK Direct", "overseas_price": "GBP £119.00", "estimated_aud_base": "~AUD $235 base", "au_grey_market_price": "AUD $350–$700 (range via UK resellers)", "demand_signal": "Certified to UK MDR 2002 / EU MDR 2017/745; 4.2/5 across 79 reviews on Glow 150 and 4.6/5 across 77 reviews on flagship Luxe 750DAB—benchmark UK sunrise lamp.", "au_gap_rationale": "No broad Australian bricks-and-mortar retail presence. Local buyers absorb significant cross-border shipping and reseller markups compared with UK domestic pricing.", "source_url": "https://www.lumie.com/products/bodyclock-glow-150", "verification_url": "https://www.lumie.com/collections/wake-up-lights", "primary_cta_label": "Check eBay AU Listings", "alt_cta_label": "View Lumie Official (Awin)", "affiliate_network": "Awin Network — Lumie ID 120621 (3%, 30d cookie) / eBay AU (Easy)", "affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=Lumie+Bodyclock+Glow+150&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}", "alt_affiliate_url_template": "https://www.lumie.com/products/bodyclock-glow-150?ref={IMPACT_REF}", "secondary_au_url_template": "https://www.amazon.com.au/s?k=Lumie+Bodyclock+Glow+150&tag={AFFILIATE_TAG}", "compliance_note": "UK 230V mains voltage matches Australia closely, but ships with a UK Type G plug (requires a certified AU Type I adapter/supply check).", "pros": ["UK/EU medical-device certified sunrise/sunset lighting pedigree (Lumie since 1991)", "Simple hardware controls with zero mandatory app or subscription fees", "UK 230V electrical system aligns closely with Australian mains voltage"], "cons": ["Ships with UK Type G plug requiring an AU adapter", "Reseller prices in Australia carry substantial markups over GBP £119 UK retail", "Direct Lumie refer-a-friend rewards are restricted to UK/FR/DE/US residents"], "guide_slug": "sunrise-alarms-australia.html", "guide_title": "Sunrise Alarms in Australia: Hatch Restore 3 vs Lumie Glow 150", "gap_score": 8.4, "date_added": "2026-12-19", "slug": "lumie-bodyclock-glow-150", "resolved_affiliate_url": "https://www.ebay.com.au/sch/i.html?_nkw=Lumie+Bodyclock+Glow+150&mkcid=1&mkrid=705-53470-19255-0&campid=YOUR_EBAY_CAMPID"}];
     const grid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
     const categoryFilter = document.getElementById("categoryFilter");
@@ -512,64 +583,44 @@ footer a {
       });
 
       resultCount.textContent = `Showing ${filtered.length} of ${PRODUCTS.length} products`;
-
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="empty-state">No products match your current filter. Try clearing the search or category selector.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map((p) => {
-        const altLink = p.resolved_alt_url
-          ? `<a class="btn btn-secondary" href="${escapeHtml(p.resolved_alt_url)}" target="_blank" rel="nofollow sponsored noopener">Overseas / Alt</a>`
-          : "";
-        const sourceLink = p.source_url
-          ? `<a class="btn btn-secondary" href="${escapeHtml(p.source_url)}" target="_blank" rel="noopener">Source</a>`
-          : "";
-
-        return `
-          <article class="card">
+      grid.innerHTML = filtered.map((p) => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge">${escapeHtml(p.category)}</span>
+              <span class="score">${Number(p.gap_score).toFixed(1)}/10</span>
+            </div>
+            <h2><a href="products/${escapeHtml(p.slug)}.html">${escapeHtml(p.name)}</a></h2>
+            <p class="origin-line">Origin: ${escapeHtml(p.origin_region)} · ${escapeHtml(p.overseas_source)}</p>
+          </div>
+          <div class="price-box">
             <div>
-              <div class="card-top">
-                <span class="badge">${escapeHtml(p.category)}</span>
-                <span class="score">${Number(p.gap_score).toFixed(1)}/10</span>
-              </div>
-              <h2>${escapeHtml(p.name)}</h2>
-              <p class="origin-line">Origin: ${escapeHtml(p.origin_region)} · ${escapeHtml(p.overseas_source)}</p>
+              <span class="price-label">Overseas Price</span>
+              <span class="price-value">${escapeHtml(p.overseas_price)}</span>
             </div>
-
-            <div class="price-box">
-              <div>
-                <span class="price-label">Overseas Price</span>
-                <span class="price-value">${escapeHtml(p.overseas_price)}</span>
-              </div>
-              <div>
-                <span class="price-label">AU Market Status</span>
-                <span class="price-value">${escapeHtml(p.au_grey_market_price)}</span>
-              </div>
+            <div>
+              <span class="price-label">AU Market Status</span>
+              <span class="price-value">${escapeHtml(p.au_grey_market_price)}</span>
             </div>
-
-            <div class="detail-block">
-              <div class="detail-title">Demand Signal</div>
-              <p>${escapeHtml(p.demand_signal)}</p>
-            </div>
-
-            <div class="detail-block">
-              <div class="detail-title">Why There's an AU Gap</div>
-              <p>${escapeHtml(p.au_gap_rationale)}</p>
-            </div>
-
-            <div class="compliance">
-              <strong>AU Note:</strong> ${escapeHtml(p.compliance_note)}
-            </div>
-
-            <div class="card-actions">
-              <a class="btn btn-primary" href="${escapeHtml(p.resolved_affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">Check AU Availability</a>
-              ${altLink}
-              ${sourceLink}
-            </div>
-          </article>
-        `;
-      }).join("");
+          </div>
+          <div class="detail-block">
+            <div class="detail-title">Why There's an AU Gap</div>
+            <p>${escapeHtml(p.au_gap_rationale)}</p>
+          </div>
+          <div class="compliance">
+            <strong>AU Note:</strong> ${escapeHtml(p.compliance_note)}
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="products/${escapeHtml(p.slug)}.html">Read Full Review</a>
+            <a class="btn btn-secondary" href="${escapeHtml(p.resolved_affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">${escapeHtml(p.primary_cta_label)}</a>
+          </div>
+        </article>
+      `).join("");
     }
 
     searchInput.addEventListener("input", render);
