@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AU Product-Gap Radar — Overseas Trends Not Yet Mainstream in Australia</title>
+  <meta name="description" content="Independent radar tracking high-momentum consumer products in the US, Japan, UK, and Europe that remain underserved in Australia." />
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --ink: #12211d;
+      --muted: #4b5e58;
+      --border: #d8e1dd;
+      --accent: #0f5c4d;
+      --accent-hover: #0a4237;
+      --accent-soft: #e3f0ec;
+      --warn-bg: #fdf5e6;
+      --warn-border: #ead29f;
+      --warn-ink: #6a4c12;
+      --shadow: 0 2px 10px rgba(18, 33, 29, 0.05);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: var(--ink);
+      color: #f4f7f6;
+      padding: 2.75rem 1.25rem 2.25rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8fd3c2;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: #c9d6d2;
+      max-width: 68ch;
+      font-size: 1rem;
+    }
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.4rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.9rem;
+      color: #d8e4e0;
+    }
+    .stats-bar strong {
+      color: #ffffff;
+      font-size: 1.05rem;
+    }
+    main {
+      padding: 1.75rem 1.25rem 3.5rem;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.8fr) repeat(3, minmax(150px, 1fr));
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+    .controls input,
+    .controls select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #fbfcfc;
+    }
+    .controls input:focus,
+    .controls select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .result-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.2rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(18, 33, 29, 0.08);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+    }
+    .score {
+      flex-shrink: 0;
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .card h2 {
+      margin: 0.2rem 0 0;
+      font-size: 1.2rem;
+      line-height: 1.25;
+    }
+    .origin-line {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .price-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      background: #f7f9f8;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.75rem;
+      font-size: 0.83rem;
+    }
+    .price-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .price-value {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .detail-block p {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      color: #263631;
+    }
+    .detail-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .compliance {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.8rem;
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.58rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      flex: 1 1 160px;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      background: #f2f5f4;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: #eef2f0;
+      padding: 1.75rem 1.25rem 2.25rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    footer p {
+      margin: 0.35rem 0;
+      max-width: 82ch;
+    }
+    @media (max-width: 860px) {
+      .controls {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 520px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+      .price-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">South Australia · Independent Import &amp; Product-Gap Research</span>
+      <h1>AU Product-Gap Radar</h1>
+      <p class="subtitle">Tracking high-momentum consumer products in the US, Japan, UK, and Europe that remain underserved or grey-market only in Australia.</p>
+      <div class="stats-bar">
+        <div><strong>6</strong> Tracked Gaps</div>
+        <div><strong>6</strong> Categories</div>
+        <div><strong>8.8</strong>/10 Avg. Gap Score</div>
+        <div>Updated <strong>2026-12-19</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" aria-label="Filter products">
+      <input id="searchInput" type="search" placeholder="Search product, demand signal, or region…" />
+      <select id="categoryFilter" aria-label="Filter by category">
+        <option value="">All categories</option>
+        <option value="Digital Stationery &amp; E-Paper">Digital Stationery &amp; E-Paper</option>
+<option value="Focus &amp; Computing">Focus &amp; Computing</option>
+<option value="Kitchen &amp; Design Appliances">Kitchen &amp; Design Appliances</option>
+<option value="Minimalist Mobile">Minimalist Mobile</option>
+<option value="Sleep Tech &amp; Smart Home">Sleep Tech &amp; Smart Home</option>
+<option value="Wellness &amp; Circadian Lighting">Wellness &amp; Circadian Lighting</option>
+      </select>
+      <select id="regionFilter" aria-label="Filter by origin region">
+        <option value="">All regions</option>
+        <option value="Europe (Poland)">Europe (Poland)</option>
+<option value="Japan">Japan</option>
+<option value="Japan / South Korea">Japan / South Korea</option>
+<option value="United Kingdom">United Kingdom</option>
+<option value="United States">United States</option>
+      </select>
+      <select id="sortOrder" aria-label="Sort products">
+        <option value="score-desc">Sort: Highest Gap Score</option>
+        <option value="name-asc">Sort: Name (A–Z)</option>
+        <option value="date-desc">Sort: Recently Added</option>
+      </select>
+    </section>
+
+    <div class="result-meta">
+      <span id="resultCount">Showing 6 of 6 products</span>
+      <span>Prices are indicative at research date</span>
+    </div>
+
+    <section id="productGrid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Affiliate Disclosure:</strong> Some outbound links on this site are affiliate links (including Amazon Associates Australia, Impact, and eBay Partner Network placeholders). If you purchase through these links, we may earn a small commission at no additional cost to you.</p>
+      <p><strong>Import &amp; Compliance Note:</strong> Product availability, foreign-exchange equivalents, and Australian electrical/carrier compliance notes are for informational research only. Confirm AU plug type, voltage, RCM compliance, carrier bands, and applicable GST/customs thresholds before ordering or importing commercially.</p>
+    </div>
+  </footer>
+
+  <script>
+    const PRODUCTS = [{"id": "hatch-restore-3", "name": "Hatch Restore 3", "category": "Sleep Tech & Smart Home", "origin_region": "United States", "overseas_source": "Hatch.co / Amazon US", "overseas_price": "USD $169.99", "estimated_aud_base": "~AUD $263 base (AUD $300–$400 landed via proxy)", "au_grey_market_price": "AUD $335–$371 (eBay AU imports)", "demand_signal": "Dominant US sunrise alarm and smart sound machine featured widely in 2026 buying guides, strong AU eBay resale watchlists, and dedicated Australian US-proxy buying guides.", "au_gap_rationale": "No official Australian retail distribution. Shoppers rely on US purchasing agents or grey-market imports. Uses dual-voltage USB/power logic requiring only a standard Type I plug adapter in Australia.", "source_url": "https://www.hatch.co/restore", "verification_url": "https://www.bigapplebuddy.com/blog/hatch-restore-3-review-the-definitive-guide-to-the-2025-best-sunrise-alarm-clock/buy-in-australia", "affiliate_url_template": "https://www.amazon.com.au/s?k=Hatch+Restore+3&tag={AFFILIATE_TAG}", "alt_affiliate_url_template": "https://www.hatch.co/restore?utm_source=au_gap_radar&ref={IMPACT_REF}", "compliance_note": "Requires Type I plug adapter for AU sockets; verify RCM compliance if importing commercially.", "gap_score": 9.2, "date_added": "2026-12-19", "resolved_affiliate_url": "https://www.amazon.com.au/s?k=Hatch+Restore+3&tag=YOUR_AU_TAG-22", "resolved_alt_url": "https://www.hatch.co/restore?utm_source=au_gap_radar&ref=YOUR_IMPACT_REF"}, {"id": "daylight-computer-dc-1", "name": "Daylight Computer DC-1", "category": "Focus & Computing", "origin_region": "United States", "overseas_source": "Daylight Computer Direct (US)", "overseas_price": "USD $729", "estimated_aud_base": "~AUD $1,130 before shipping/GST", "au_grey_market_price": "Direct US order only (batch waitlists)", "demand_signal": "Heavy coverage from The Verge, TechRadar, and Tom's Guide for its 60fps blue-light-free Live Paper 10.5-inch display and Wacom stylus; strong traction among Obsidian and deep-work users.", "au_gap_rationale": "Direct-to-consumer US hardware released in limited batches with zero local Australian retail presence or in-store demos. Above the AUD $1,000 low-value threshold, so factor GST/import duty into landed pricing.", "source_url": "https://daylightcomputer.com/product", "verification_url": "https://www.tomsguide.com/tablets/android-tablets/daylight-dc1-is-a-new-tablet-with-a-live-paper-display-that-might-be-better-than-e-ink-heres-how", "affiliate_url_template": "https://daylightcomputer.com/product?ref={IMPACT_REF}", "alt_affiliate_url_template": "https://www.amazon.com.au/s?k=Daylight+Computer+DC-1&tag={AFFILIATE_TAG}", "compliance_note": "Exceeds AUD $1,000 customs threshold; check GST/duty at checkout. Uses USB-C charging.", "gap_score": 8.9, "date_added": "2026-12-19", "resolved_affiliate_url": "https://daylightcomputer.com/product?ref=YOUR_IMPACT_REF", "resolved_alt_url": "https://www.amazon.com.au/s?k=Daylight+Computer+DC-1&tag=YOUR_AU_TAG-22"}, {"id": "mudita-kompakt", "name": "Mudita Kompakt", "category": "Minimalist Mobile", "origin_region": "Europe (Poland)", "overseas_source": "Mudita Store (EU Direct)", "overseas_price": "USD $399 (bundles from ~$322)", "estimated_aud_base": "~AUD $500–$620 before shipping", "au_grey_market_price": "No mainstream AU retail or carrier stock", "demand_signal": "144+ verified store reviews (90% rating) and active December 2026 Australian r/dumbphones community threads tracking local release and band compatibility.", "au_gap_rationale": "European E-Ink digital-detox handset with no official Australian carrier or bricks-and-mortar distribution. Strong pull among Aussies seeking a modern minimalist phone after the 3G network shutdown.", "source_url": "https://store.mudita.com/", "verification_url": "https://www.reddit.com/r/dumbphones/comments/1ycefkt/mudita_kompakt_in_australia_2026/", "affiliate_url_template": "https://store.mudita.com/?ref={IMPACT_REF}", "alt_affiliate_url_template": "https://www.amazon.com.au/s?k=Mudita+Kompakt&tag={AFFILIATE_TAG}", "compliance_note": "Verify exact AU 4G/VoLTE carrier band support (Telstra/Optus/Vodafone) and RCM marking before buying or importing.", "gap_score": 8.8, "date_added": "2026-12-19", "resolved_affiliate_url": "https://store.mudita.com/?ref=YOUR_IMPACT_REF", "resolved_alt_url": "https://www.amazon.com.au/s?k=Mudita+Kompakt&tag=YOUR_AU_TAG-22"}, {"id": "balmuda-moonkettle-kpt02", "name": "BALMUDA MoonKettle (KPT02)", "category": "Kitchen & Design Appliances", "origin_region": "Japan / South Korea", "overseas_source": "Specialty Design Retailers (US/JP/KR)", "overseas_price": "USD $259", "estimated_aud_base": "~AUD $400 base", "au_grey_market_price": "AUD $596–$631 + shipping (eBay AU)", "demand_signal": "BALMUDA commands cult design-appliance status; Korean 220V sister units (Toaster Pro) already log 54+ sales on single eBay AU listings from eager Australian buyers.", "au_gap_rationale": "No official Australian distributor or AU-plug SKU. Australian enthusiasts pay roughly 50%+ markups on grey-market eBay imports. 220V Korean editions align closely with AU voltage compared to 100V Japan units.", "source_url": "https://emastable.com/collections/balmuda", "verification_url": "https://www.ebay.com.au/shop/balmuda?_nkw=balmuda", "affiliate_url_template": "https://www.amazon.com.au/s?k=BALMUDA+MoonKettle&tag={AFFILIATE_TAG}", "alt_affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=BALMUDA+MoonKettle&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}", "compliance_note": "Mains-powered heating appliance: commercial import requires Australian electrical safety (RCM/SAA) certification. Avoid 100V JP models without a step-down transformer.", "gap_score": 8.7, "date_added": "2026-12-19", "resolved_affiliate_url": "https://www.amazon.com.au/s?k=BALMUDA+MoonKettle&tag=YOUR_AU_TAG-22", "resolved_alt_url": "https://www.ebay.com.au/sch/i.html?_nkw=BALMUDA+MoonKettle&mkcid=1&mkrid=705-53470-19255-0&campid=YOUR_EBAY_CAMPID"}, {"id": "fujitsu-quaderno-a4-gen3c", "name": "Fujitsu QUADERNO A4 (Gen.3C)", "category": "Digital Stationery & E-Paper", "origin_region": "Japan", "overseas_source": "Fujitsu FMV Store (Japan Domestic)", "overseas_price": "¥79,750 incl. tax (~USD $599 via US importer)", "estimated_aud_base": "~AUD $800–$850 Japan domestic", "au_grey_market_price": "AUD $889–$1,253 (eBay AU / Ubuy)", "demand_signal": "Ultra-light 13.3-inch full-A4 color e-paper tablet with 8-color handwriting and Wacom digitizer; active international proxy-buying demand on Reddit, Rakuten/ZenMarket, and Wafuu Japan.", "au_gap_rationale": "Fujitsu's official FMV Store strictly limits delivery to Japan addresses (Article 6 of sales terms). Australian professionals and academics pay steep grey-market markups vs. Japan retail.", "source_url": "https://templacity.com/remarkable/fujitsu-quaderno/", "verification_url": "https://www.ebay.com.au/shop/fujitsu-quaderno?_nkw=fujitsu+quaderno", "affiliate_url_template": "https://www.amazon.com.au/s?k=Fujitsu+Quaderno+A4+Gen+3C&tag={AFFILIATE_TAG}", "alt_affiliate_url_template": "https://www.ebay.com.au/sch/i.html?_nkw=Fujitsu+Quaderno+A4+Gen+3C&mkcid=1&mkrid=705-53470-19255-0&campid={EBAY_CAMPID}", "compliance_note": "Japan-market UI/warranty caveats apply to parallel imports. Confirm English language setup support before purchase.", "gap_score": 9.0, "date_added": "2026-12-19", "resolved_affiliate_url": "https://www.amazon.com.au/s?k=Fujitsu+Quaderno+A4+Gen+3C&tag=YOUR_AU_TAG-22", "resolved_alt_url": "https://www.ebay.com.au/sch/i.html?_nkw=Fujitsu+Quaderno+A4+Gen+3C&mkcid=1&mkrid=705-53470-19255-0&campid=YOUR_EBAY_CAMPID"}, {"id": "lumie-bodyclock-glow-150", "name": "Lumie Bodyclock Glow 150", "category": "Wellness & Circadian Lighting", "origin_region": "United Kingdom", "overseas_source": "Lumie UK Direct", "overseas_price": "GBP £119.00", "estimated_aud_base": "~AUD $235 base", "au_grey_market_price": "AUD $350–$700 (range via UK resellers)", "demand_signal": "Certified to UK MDR 2002 / EU MDR 2017/745; 4.2/5 across 79 reviews on Glow 150 and 4.6/5 across 77 reviews on flagship Luxe 750DAB—benchmark UK sunrise lamp.", "au_gap_rationale": "No broad Australian bricks-and-mortar retail presence. Local buyers absorb significant cross-border shipping and reseller markups compared with UK domestic pricing.", "source_url": "https://www.lumie.com/products/bodyclock-glow-150", "verification_url": "https://www.lumie.com/collections/wake-up-lights", "affiliate_url_template": "https://www.amazon.com.au/s?k=Lumie+Bodyclock+Glow+150&tag={AFFILIATE_TAG}", "alt_affiliate_url_template": "https://www.lumie.com/products/bodyclock-glow-150?ref={IMPACT_REF}", "compliance_note": "Confirm AU plug adapter / power supply compatibility and UK/AU electrical safety requirements.", "gap_score": 8.4, "date_added": "2026-12-19", "resolved_affiliate_url": "https://www.amazon.com.au/s?k=Lumie+Bodyclock+Glow+150&tag=YOUR_AU_TAG-22", "resolved_alt_url": "https://www.lumie.com/products/bodyclock-glow-150?ref=YOUR_IMPACT_REF"}];
+
+    const grid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const regionFilter = document.getElementById("regionFilter");
+    const sortOrder = document.getElementById("sortOrder");
+    const resultCount = document.getElementById("resultCount");
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categoryFilter.value;
+      const reg = regionFilter.value;
+      const sort = sortOrder.value;
+
+      let filtered = PRODUCTS.filter((p) => {
+        if (cat && p.category !== cat) return false;
+        if (reg && p.origin_region !== reg) return false;
+        if (!q) return true;
+        const haystack = [
+          p.name,
+          p.category,
+          p.origin_region,
+          p.overseas_source,
+          p.demand_signal,
+          p.au_gap_rationale,
+          p.compliance_note
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
+      filtered.sort((a, b) => {
+        if (sort === "name-asc") return a.name.localeCompare(b.name);
+        if (sort === "date-desc") return String(b.date_added).localeCompare(String(a.date_added));
+        return Number(b.gap_score) - Number(a.gap_score);
+      });
+
+      resultCount.textContent = `Showing ${filtered.length} of ${PRODUCTS.length} products`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No products match your current filter. Try clearing the search or category selector.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p) => {
+        const altLink = p.resolved_alt_url
+          ? `<a class="btn btn-secondary" href="${escapeHtml(p.resolved_alt_url)}" target="_blank" rel="nofollow sponsored noopener">Overseas / Alt</a>`
+          : "";
+        const sourceLink = p.source_url
+          ? `<a class="btn btn-secondary" href="${escapeHtml(p.source_url)}" target="_blank" rel="noopener">Source</a>`
+          : "";
+
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge">${escapeHtml(p.category)}</span>
+                <span class="score">${Number(p.gap_score).toFixed(1)}/10</span>
+              </div>
+              <h2>${escapeHtml(p.name)}</h2>
+              <p class="origin-line">Origin: ${escapeHtml(p.origin_region)} · ${escapeHtml(p.overseas_source)}</p>
+            </div>
+
+            <div class="price-box">
+              <div>
+                <span class="price-label">Overseas Price</span>
+                <span class="price-value">${escapeHtml(p.overseas_price)}</span>
+              </div>
+              <div>
+                <span class="price-label">AU Market Status</span>
+                <span class="price-value">${escapeHtml(p.au_grey_market_price)}</span>
+              </div>
+            </div>
+
+            <div class="detail-block">
+              <div class="detail-title">Demand Signal</div>
+              <p>${escapeHtml(p.demand_signal)}</p>
+            </div>
+
+            <div class="detail-block">
+              <div class="detail-title">Why There's an AU Gap</div>
+              <p>${escapeHtml(p.au_gap_rationale)}</p>
+            </div>
+
+            <div class="compliance">
+              <strong>AU Note:</strong> ${escapeHtml(p.compliance_note)}
+            </div>
+
+            <div class="card-actions">
+              <a class="btn btn-primary" href="${escapeHtml(p.resolved_affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">Check AU Availability</a>
+              ${altLink}
+              ${sourceLink}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    searchInput.addEventListener("input", render);
+    categoryFilter.addEventListener("change", render);
+    regionFilter.addEventListener("change", render);
+    sortOrder.addEventListener("change", render);
+
+    render();
+  </script>
+</body>
+</html>
