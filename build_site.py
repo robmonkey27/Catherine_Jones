@@ -31,7 +31,7 @@ SITE_URL = (
     os.environ.get("SITE_URL", "https://YOUR-USERNAME.github.io/au-product-gap-radar").strip().rstrip("/")
     or "https://YOUR-USERNAME.github.io/au-product-gap-radar"
 )
-CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "hello@example.com").strip() or "hello@example.com"
+CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "robomonkey27@rocketmail.com").strip() or "robomonkey27@rocketmail.com"
 AFFILIATE_TAG = os.environ.get("AFFILIATE_TAG", "YOUR_AU_TAG-22").strip() or "YOUR_AU_TAG-22"
 IMPACT_REF = os.environ.get("IMPACT_REF", "YOUR_IMPACT_REF").strip() or "YOUR_IMPACT_REF"
 EBAY_CAMPID = os.environ.get("EBAY_CAMPID", "YOUR_EBAY_CAMPID").strip() or "YOUR_EBAY_CAMPID"
